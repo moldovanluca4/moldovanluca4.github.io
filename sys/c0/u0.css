@@ -240,7 +240,8 @@ body.desktop-home {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: 50% 48%;
+    transform: scale(1.15);
 }
 
 .desktop-handle {
