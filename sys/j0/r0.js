@@ -1,72 +1,93 @@
 const qs = (selector, scope = document) => scope.querySelector(selector);
 const qsa = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-function initTerminalLanding() {
-    const output = qs("#terminalOutput");
-    const enterCv = qs("#enterCv");
-    const typedCmd = qs("#terminalTypedCommand");
-    const terminalWindow = qs("#terminalWindow") || qs(".terminal-window");
-    const terminalLanding = qs("#terminalLanding") || qs(".terminal-landing");
-    if (!output || !enterCv) return;
+function initDesktopFinder() {
+    const stage = qs("#desktopStage");
+    const items = qsa(".desktop-item");
+    if (!stage || !items.length) return;
 
-    enterCv.hidden = false;
-    enterCv.classList.add("is-ready");
+    const isCoarsePointer = () => window.matchMedia("(pointer: coarse)").matches;
+    let selectedItem = null;
 
-    let isExiting = false;
-
-    enterCv.addEventListener("click", (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        if (isExiting) return;
-        isExiting = true;
-
-        const targetHref = enterCv.getAttribute("href") || "mod/n0/v01.html";
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reducedMotion) {
-            window.location.href = targetHref;
-            return;
+    const clearSelection = () => {
+        if (selectedItem) {
+            selectedItem.classList.remove("is-selected");
+            selectedItem = null;
         }
+    };
 
-        enterCv.classList.add("is-exiting");
-        enterCv.setAttribute("aria-disabled", "true");
+    const openItem = (item) => {
+        const href = item.getAttribute("href");
+        if (!href) return;
+        if (/^https?:\/\//.test(href)) {
+            window.open(href, "_blank", "noopener,noreferrer");
+        } else {
+            window.location.href = href;
+        }
+    };
 
-        const commandText = "exit";
-        let charIdx = 0;
+    stage.addEventListener("click", (event) => {
+        if (!event.target.closest(".desktop-item")) {
+            clearSelection();
+        }
+    });
 
-        const typeNextChar = () => {
-            if (charIdx < commandText.length) {
-                if (typedCmd) {
-                    typedCmd.textContent += commandText[charIdx];
-                }
-                charIdx += 1;
-                window.setTimeout(typeNextChar, 70);
+    items.forEach((item) => {
+        item.addEventListener("click", (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (isCoarsePointer()) {
+                openItem(item);
                 return;
             }
 
-            // Show logout confirmation line and trigger terminal window closing transition
-            window.setTimeout(() => {
-                const logoutLine = document.createElement("p");
-                logoutLine.className = "terminal-response terminal-logout-msg";
-                logoutLine.textContent = "logout — closing terminal session...";
-                const promptEl = qs("#terminalPrompt");
-                if (promptEl) {
-                    promptEl.insertAdjacentElement("afterend", logoutLine);
-                } else {
-                    output.append(logoutLine);
-                }
+            if (selectedItem === item) {
+                openItem(item);
+            } else {
+                clearSelection();
+                selectedItem = item;
+                item.classList.add("is-selected");
+            }
+        });
 
-                window.setTimeout(() => {
-                    terminalWindow?.classList.add("is-closing");
-                    terminalLanding?.classList.add("is-closing");
+        item.addEventListener("dblclick", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            openItem(item);
+        });
 
-                    window.setTimeout(() => {
-                        window.location.href = targetHref;
-                    }, 440);
-                }, 180);
-            }, 140);
-        };
+        item.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openItem(item);
+            }
+        });
+    });
 
-        typeNextChar();
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            clearSelection();
+        }
+    });
+
+    /* 3D perspective tilt on markdown document icons */
+    qsa("[data-tilt-box]").forEach((box) => {
+        const target = qs("[data-tilt-target]", box);
+        if (!target) return;
+
+        box.addEventListener("mousemove", (event) => {
+            if (isCoarsePointer()) return;
+            const rect = box.getBoundingClientRect();
+            const nx = (event.clientX - rect.left) / rect.width - 0.5;
+            const ny = (event.clientY - rect.top) / rect.height - 0.5;
+            target.style.transform = `perspective(200px) rotateY(${50 * nx}deg) rotateX(${-(50 * ny)}deg)`;
+        });
+
+        box.addEventListener("mouseleave", () => {
+            target.style.transform = "perspective(300px) rotateY(0deg) rotateX(0deg)";
+        });
     });
 }
 
@@ -102,7 +123,7 @@ function initNavbarScroll() {
     if (!navbar) return;
 
     const updateNavbar = () => {
-        navbar.classList.toggle("scrolled", window.scrollY > 100);
+        navbar.classList.toggle("scrolled", window.scrollY > 24);
     };
 
     updateNavbar();
@@ -434,7 +455,7 @@ function initCvPreviewModal() {
             if (!modal.classList.contains("is-visible")) {
                 modal.hidden = true;
             }
-        }, 280);
+        }, 220);
 
         openBtn.focus();
     };
@@ -507,7 +528,7 @@ function initPhotoLightbox() {
                 modal.hidden = true;
                 if (lightboxImg) lightboxImg.src = "";
             }
-        }, 280);
+        }, 220);
 
         if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
             lastFocusedElement.focus();
@@ -573,7 +594,7 @@ function initPresentationModal() {
             if (!modal.classList.contains("is-visible")) {
                 modal.hidden = true;
             }
-        }, 280);
+        }, 220);
 
         if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
             lastFocusedElement.focus();
@@ -589,35 +610,6 @@ function initPresentationModal() {
         if (event.key === "Escape" && !modal.hidden && modal.classList.contains("is-visible")) {
             closeModal();
         }
-    });
-}
-
-function initRevealAnimations() {
-    const animatedElements = qsa(`
-        .skill-category,
-        .timeline-item,
-        .project-card,
-        .achievement-card,
-        .stat-card
-    `);
-
-    if (!("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-        });
-    }, {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
-    });
-
-    animatedElements.forEach((element) => {
-        element.classList.add("reveal-on-scroll");
-        observer.observe(element);
     });
 }
 
@@ -640,10 +632,9 @@ function initInteractiveCards() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    initTerminalLanding();
+    initDesktopFinder();
     initMobileNavigation();
     initNavbarScroll();
-    initRevealAnimations();
     initBackToTopButton();
     initContactForm();
     initFooterYear();

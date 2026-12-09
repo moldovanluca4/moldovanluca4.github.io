@@ -8,33 +8,216 @@
     <meta name="robots" content="noarchive, noimageindex">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,400..800;1,9..144,0..100,0..1,400..700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="sys/c0/u0.css?v=3">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="sys/c0/u0.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="landing-page protected-page">
-    <main class="terminal-landing" id="terminalLanding">
-        <section class="terminal-window" id="terminalWindow" aria-label="Linux terminal session">
-            <div class="terminal-titlebar" aria-hidden="true">
-                <div class="terminal-controls"><span></span><span></span><span></span></div>
-                <span>luca@portfolio:~</span>
+<body class="desktop-home protected-page">
+    <!-- Shared SVG defs for macOS Finder folders -->
+    <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+        <defs>
+            <linearGradient id="folderFrontGrad" x1="0" y1="12.8" x2="0" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.22)"></stop>
+                <stop offset="8%" stop-color="rgba(255,255,255,0.08)"></stop>
+                <stop offset="85%" stop-color="rgba(0,0,0,0)"></stop>
+                <stop offset="100%" stop-color="rgba(0,0,0,0.10)"></stop>
+            </linearGradient>
+            <filter id="folderInnerShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feFlood flood-color="rgba(0,0,0,0.14)" result="shadowColor"></feFlood>
+                <feComposite in="shadowColor" in2="SourceGraphic" operator="in" result="shadowShape"></feComposite>
+                <feOffset dx="0" dy="1.5" result="offsetTop"></feOffset>
+                <feGaussianBlur in="offsetTop" stdDeviation="1.5" result="blurTop"></feGaussianBlur>
+                <feFlood flood-color="rgba(0,0,0,0.07)" result="shadowColor2"></feFlood>
+                <feComposite in="shadowColor2" in2="SourceGraphic" operator="in" result="shadowShape2"></feComposite>
+                <feOffset dx="0" dy="-1" result="offsetBottom"></feOffset>
+                <feGaussianBlur in="offsetBottom" stdDeviation="1" result="blurBottom"></feGaussianBlur>
+                <feMerge>
+                    <feMergeNode in="blurTop"></feMergeNode>
+                    <feMergeNode in="blurBottom"></feMergeNode>
+                </feMerge>
+                <feComposite operator="in" in2="SourceGraphic" result="innerShadowResult"></feComposite>
+                <feMerge>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                    <feMergeNode in="innerShadowResult"></feMergeNode>
+                </feMerge>
+            </filter>
+        </defs>
+    </svg>
+
+    <main class="desktop-stage" id="desktopStage">
+        <header class="desktop-identity">
+            <div class="desktop-avatar-frame">
+                <img src="res/b0/i01.jpeg" alt="Luca Moldovan" class="desktop-avatar" draggable="false">
             </div>
-            <div class="terminal-screen">
-                <p class="terminal-banner">Luca Moldovan / Portfolio</p>
-                <p class="terminal-subtitle">Ubuntu 24.04 LTS / systems session initialized</p>
-                <div id="terminalOutput" class="terminal-output" aria-live="polite">
-                    <p class="terminal-command"><span>luca@portfolio</span>:<span>~</span>$ <span>whoami</span></p>
-                    <p class="terminal-response">luca-moldovan</p>
-                    <p class="terminal-command"><span>luca@portfolio</span>:<span>~</span>$ <span>ls --skills</span></p>
-                    <p class="terminal-response">operating-systems  software-engineering  research</p>
-                    <p class="terminal-command"><span>luca@portfolio</span>:<span>~</span>$ <span>echo $READY</span></p>
-                    <p class="terminal-response">portfolio online</p>
-                </div>
-                <p class="terminal-prompt" id="terminalPrompt"><span>luca@portfolio</span>:<span>~</span>$ <span id="terminalTypedCommand" class="terminal-typed-cmd"></span><span class="terminal-cursor" id="terminalCursor">_</span></p>
-                <a href="mod/n0/v01.html" class="btn terminal-enter" id="enterCv"><i class="fas fa-arrow-right"></i> Enter CV</a>
+            <span class="desktop-handle">@moldovanluca4</span>
+        </header>
+
+        <section class="desktop-grid-wrap" aria-label="Portfolio sections">
+            <div class="desktop-grid">
+                <!-- 1. cv.md (3D tilting document) -->
+                <a href="mod/n0/v01.html" class="desktop-item" data-item="cv.md">
+                    <div class="desktop-icon-box" data-tilt-box>
+                        <div class="doc-icon-3d" data-tilt-target aria-hidden="true">
+                            <svg width="74" height="82" viewBox="0 0 74 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 2H48L66 20V74C66 77.3137 63.3137 80 60 80H14C10.6863 80 8 77.3137 8 74V8C8 4.68629 10.6863 2 14 2H8Z" fill="#ECEAE4" stroke="rgba(0,0,0,0.18)" stroke-width="1"/>
+                                <path d="M48 2V14C48 17.3137 50.6863 20 54 20H66L48 2Z" fill="#D5D2C9"/>
+                                <rect x="16" y="16" width="22" height="5" rx="1.5" fill="#181818"/>
+                                <rect x="16" y="28" width="40" height="3" rx="1" fill="#A3A096"/>
+                                <rect x="16" y="35" width="34" height="3" rx="1" fill="#A3A096"/>
+                                <rect x="16" y="42" width="38" height="3" rx="1" fill="#A3A096"/>
+                                <rect x="16" y="49" width="26" height="3" rx="1" fill="#A3A096"/>
+                                <rect x="16" y="60" width="22" height="11" rx="2.5" fill="#C74C20"/>
+                                <text x="27" y="68.5" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="8" font-weight="700">CV</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="desktop-label">cv.md</span>
+                </a>
+
+                <!-- 2. about.md (3D tilting document) -->
+                <a href="mod/n0/v02.html" class="desktop-item" data-item="about.md">
+                    <div class="desktop-icon-box" data-tilt-box>
+                        <div class="doc-icon-3d" data-tilt-target aria-hidden="true">
+                            <svg width="74" height="82" viewBox="0 0 74 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 2H48L66 20V74C66 77.3137 63.3137 80 60 80H14C10.6863 80 8 77.3137 8 74V8C8 4.68629 10.6863 2 14 2H8Z" fill="#ECEAE4" stroke="rgba(0,0,0,0.18)" stroke-width="1"/>
+                                <path d="M48 2V14C48 17.3137 50.6863 20 54 20H66L48 2Z" fill="#D5D2C9"/>
+                                <rect x="16" y="16" width="24" height="5" rx="1.5" fill="#181818"/>
+                                <rect x="16" y="28" width="38" height="3" rx="1" fill="#A3A096"/>
+                                <rect x="16" y="35" width="40" height="3" rx="1" fill="#A3A096"/>
+                                <rect x="16" y="42" width="30" height="3" rx="1" fill="#A3A096"/>
+                                <rect x="16" y="49" width="34" height="3" rx="1" fill="#A3A096"/>
+                                <rect x="16" y="60" width="24" height="11" rx="2.5" fill="#1E1E1E"/>
+                                <text x="28" y="68.5" text-anchor="middle" fill="#FAF2E2" font-family="monospace" font-size="8" font-weight="700">.MD</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="desktop-label">about.md</span>
+                </a>
+
+                <!-- 3. experience (macOS folder with real photos) -->
+                <a href="mod/n2/e00.html" class="desktop-item" data-item="experience">
+                    <div class="desktop-icon-box">
+                        <div class="finder-folder" aria-hidden="true">
+                            <svg class="folder-back" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <path d="M 0 4.8 Q 0 0 4.8 0 H 31.2 Q 36 0 39.36 3.36 L 42.24 5.04 Q 44.64 6.48 49.44 6.48 H 73.6 Q 80 6.48 80 12.88 V 53.6 Q 80 60 73.6 60 H 6.4 Q 0 60 0 53.6 Z"></path>
+                            </svg>
+                            <div class="folder-card folder-card-1"><img src="res/b0/i04.jpg" alt="" draggable="false" loading="lazy"></div>
+                            <div class="folder-card folder-card-2"><img src="res/b0/i02.jpg" alt="" draggable="false" loading="lazy"></div>
+                            <div class="folder-card folder-card-3"><img src="res/b0/i06.png" alt="" draggable="false" loading="lazy"></div>
+                            <svg class="folder-front" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <rect class="folder-front-fill" x="0" y="12.8" width="80" height="47.2" rx="6.4" filter="url(#folderInnerShadow)"></rect>
+                                <rect x="0" y="12.8" width="80" height="47.2" rx="6.4" fill="url(#folderFrontGrad)"></rect>
+                                <line x1="8.4" y1="55.5" x2="71.6" y2="55.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" stroke-linecap="round"></line>
+                                <line x1="8.4" y1="56.75" x2="71.6" y2="56.75" stroke="rgba(255,255,255,0.18)" stroke-width="0.75" stroke-linecap="round"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="desktop-label">experience</span>
+                </a>
+
+                <!-- 4. projects (macOS folder with real photo & system cards) -->
+                <a href="mod/n1/p01.html" class="desktop-item" data-item="projects">
+                    <div class="desktop-icon-box">
+                        <div class="finder-folder" aria-hidden="true">
+                            <svg class="folder-back" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <path d="M 0 4.8 Q 0 0 4.8 0 H 31.2 Q 36 0 39.36 3.36 L 42.24 5.04 Q 44.64 6.48 49.44 6.48 H 73.6 Q 80 6.48 80 12.88 V 53.6 Q 80 60 73.6 60 H 6.4 Q 0 60 0 53.6 Z"></path>
+                            </svg>
+                            <div class="folder-card folder-card-1 folder-card-tile"><span>Linux</span><small>Atlas</small></div>
+                            <div class="folder-card folder-card-2"><img src="res/b0/i03.jpg" alt="" draggable="false" loading="lazy"></div>
+                            <div class="folder-card folder-card-3 folder-card-tile folder-card-tile-alt"><span>C++ / Qt</span><small>Systems</small></div>
+                            <svg class="folder-front" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <rect class="folder-front-fill" x="0" y="12.8" width="80" height="47.2" rx="6.4" filter="url(#folderInnerShadow)"></rect>
+                                <rect x="0" y="12.8" width="80" height="47.2" rx="6.4" fill="url(#folderFrontGrad)"></rect>
+                                <line x1="8.4" y1="55.5" x2="71.6" y2="55.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" stroke-linecap="round"></line>
+                                <line x1="8.4" y1="56.75" x2="71.6" y2="56.75" stroke="rgba(255,255,255,0.18)" stroke-width="0.75" stroke-linecap="round"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="desktop-label">projects</span>
+                </a>
+
+                <!-- 5. skills (macOS folder) -->
+                <a href="mod/n0/v03.html" class="desktop-item" data-item="skills">
+                    <div class="desktop-icon-box">
+                        <div class="finder-folder" aria-hidden="true">
+                            <svg class="folder-back" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <path d="M 0 4.8 Q 0 0 4.8 0 H 31.2 Q 36 0 39.36 3.36 L 42.24 5.04 Q 44.64 6.48 49.44 6.48 H 73.6 Q 80 6.48 80 12.88 V 53.6 Q 80 60 73.6 60 H 6.4 Q 0 60 0 53.6 Z"></path>
+                            </svg>
+                            <div class="folder-card folder-card-1 folder-card-tile"><span>C / C++</span><small>Rust</small></div>
+                            <div class="folder-card folder-card-2 folder-card-tile folder-card-tile-warm"><span>PyTorch</span><small>HPC</small></div>
+                            <div class="folder-card folder-card-3 folder-card-tile folder-card-tile-alt"><span>IBM z/OS</span><small>Linux</small></div>
+                            <svg class="folder-front" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <rect class="folder-front-fill" x="0" y="12.8" width="80" height="47.2" rx="6.4" filter="url(#folderInnerShadow)"></rect>
+                                <rect x="0" y="12.8" width="80" height="47.2" rx="6.4" fill="url(#folderFrontGrad)"></rect>
+                                <line x1="8.4" y1="55.5" x2="71.6" y2="55.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" stroke-linecap="round"></line>
+                                <line x1="8.4" y1="56.75" x2="71.6" y2="56.75" stroke="rgba(255,255,255,0.18)" stroke-width="0.75" stroke-linecap="round"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="desktop-label">skills</span>
+                </a>
+
+                <!-- 6. achievements (macOS folder) -->
+                <a href="mod/n0/v04.html" class="desktop-item" data-item="achievements">
+                    <div class="desktop-icon-box">
+                        <div class="finder-folder" aria-hidden="true">
+                            <svg class="folder-back" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <path d="M 0 4.8 Q 0 0 4.8 0 H 31.2 Q 36 0 39.36 3.36 L 42.24 5.04 Q 44.64 6.48 49.44 6.48 H 73.6 Q 80 6.48 80 12.88 V 53.6 Q 80 60 73.6 60 H 6.4 Q 0 60 0 53.6 Z"></path>
+                            </svg>
+                            <div class="folder-card folder-card-1 folder-card-tile folder-card-tile-warm"><span>Mitacs</span><small>2026</small></div>
+                            <div class="folder-card folder-card-2"><img src="res/b0/i05.png" alt="" draggable="false" loading="lazy"></div>
+                            <div class="folder-card folder-card-3 folder-card-tile"><span>IBM Z</span><small>Keynote</small></div>
+                            <svg class="folder-front" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <rect class="folder-front-fill" x="0" y="12.8" width="80" height="47.2" rx="6.4" filter="url(#folderInnerShadow)"></rect>
+                                <rect x="0" y="12.8" width="80" height="47.2" rx="6.4" fill="url(#folderFrontGrad)"></rect>
+                                <line x1="8.4" y1="55.5" x2="71.6" y2="55.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" stroke-linecap="round"></line>
+                                <line x1="8.4" y1="56.75" x2="71.6" y2="56.75" stroke="rgba(255,255,255,0.18)" stroke-width="0.75" stroke-linecap="round"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="desktop-label">achievements</span>
+                </a>
+
+                <!-- 7. extracurricular (macOS folder with real travel & race photos) -->
+                <a href="mod/n3/x00.html" class="desktop-item" data-item="extracurricular">
+                    <div class="desktop-icon-box">
+                        <div class="finder-folder" aria-hidden="true">
+                            <svg class="folder-back" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <path d="M 0 4.8 Q 0 0 4.8 0 H 31.2 Q 36 0 39.36 3.36 L 42.24 5.04 Q 44.64 6.48 49.44 6.48 H 73.6 Q 80 6.48 80 12.88 V 53.6 Q 80 60 73.6 60 H 6.4 Q 0 60 0 53.6 Z"></path>
+                            </svg>
+                            <div class="folder-card folder-card-1"><img src="res/b2/t11.jpg" alt="" draggable="false" loading="lazy"></div>
+                            <div class="folder-card folder-card-2"><img src="res/b2/t01.jpg" alt="" draggable="false" loading="lazy"></div>
+                            <div class="folder-card folder-card-3"><img src="res/b1/s03.jpg" alt="" draggable="false" loading="lazy"></div>
+                            <svg class="folder-front" width="80" height="60" viewBox="0 0 80 60" fill="none">
+                                <rect class="folder-front-fill" x="0" y="12.8" width="80" height="47.2" rx="6.4" filter="url(#folderInnerShadow)"></rect>
+                                <rect x="0" y="12.8" width="80" height="47.2" rx="6.4" fill="url(#folderFrontGrad)"></rect>
+                                <line x1="8.4" y1="55.5" x2="71.6" y2="55.5" stroke="rgba(0,0,0,0.12)" stroke-width="0.75" stroke-linecap="round"></line>
+                                <line x1="8.4" y1="56.75" x2="71.6" y2="56.75" stroke="rgba(255,255,255,0.18)" stroke-width="0.75" stroke-linecap="round"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="desktop-label">extracurricular</span>
+                </a>
+
+                <!-- 8. contact (tactile squircle app icon) -->
+                <a href="mod/n0/v05.html" class="desktop-item" data-item="contact">
+                    <div class="desktop-icon-box">
+                        <div class="squircle-app-icon" aria-hidden="true">
+                            <svg class="squircle-glyph" width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#C74C20" stroke-width="2"/>
+                                <path d="M4.5 7L12 12.75L19.5 7" stroke="#C74C20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="squircle-inner-border"></div>
+                            <div class="squircle-gloss"></div>
+                        </div>
+                    </div>
+                    <span class="desktop-label">contact</span>
+                </a>
             </div>
         </section>
     </main>
-    <script src="sys/j0/r0.js?v=2"></script>
+
+    <div class="copy-warning" id="copyWarning" role="status" aria-live="polite">Content protection is active.</div>
+    <script src="sys/j0/r0.js?v=4"></script>
 </body>
 </html>
