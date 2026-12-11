@@ -170,13 +170,21 @@ textarea:focus-visible {
     -webkit-user-drag: none;
 }
 
+html.unfocused {
+    filter: blur(18px);
+    transition: none !important;
+}
+
 .protected-page.is-protected-blurred main,
 .protected-page.is-protected-blurred .navbar,
 .protected-page.is-protected-blurred footer,
-.protected-page.is-protected-blurred .desktop-stage {
+.protected-page.is-protected-blurred .desktop-stage,
+.protected-page.is-protected-blurred .structure-modal,
+.protected-page.is-protected-blurred .photo-lightbox-modal,
+.protected-page.is-protected-blurred .presentation-modal {
     filter: blur(18px);
-    opacity: 0.2;
-    transition: filter 0.1s ease, opacity 0.1s ease;
+    opacity: 0.15;
+    transition: none !important;
 }
 
 .copy-warning {

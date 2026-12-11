@@ -276,6 +276,17 @@ function initContentProtection() {
     let isMetaPreBlurred = false;
     let shieldTimeout = null;
 
+    const setPageBlurred = (blurred) => {
+        if (blurred) {
+            document.documentElement.classList.add("unfocused");
+            document.body.classList.add("is-protected-blurred");
+            void document.documentElement.offsetHeight;
+        } else {
+            document.documentElement.classList.remove("unfocused");
+            document.body.classList.remove("is-protected-blurred");
+        }
+    };
+
     const scrubClipboard = () => {
         try {
             if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
@@ -286,7 +297,7 @@ function initContentProtection() {
 
     const activateScreenshotShield = (message = "Screenshots are disabled on this page.", duration = 3500) => {
         isShieldActive = true;
-        document.body.classList.add("is-protected-blurred");
+        setPageBlurred(true);
         scrubClipboard();
         window.setTimeout(scrubClipboard, 60);
         window.setTimeout(scrubClipboard, 200);
@@ -297,7 +308,7 @@ function initContentProtection() {
         shieldTimeout = window.setTimeout(() => {
             isShieldActive = false;
             if (document.hasFocus() && !document.hidden) {
-                document.body.classList.remove("is-protected-blurred");
+                setPageBlurred(false);
             }
         }, duration);
     };
@@ -353,7 +364,7 @@ function initContentProtection() {
 
         if (event.metaKey || key === "meta" || key === "super" || key === "os") {
             isMetaPreBlurred = true;
-            document.body.classList.add("is-protected-blurred");
+            setPageBlurred(true);
         }
 
         const blocked =
@@ -382,28 +393,33 @@ function initContentProtection() {
         if (isMetaPreBlurred && !event.metaKey) {
             isMetaPreBlurred = false;
             if (!isShieldActive && document.hasFocus() && !document.hidden) {
-                document.body.classList.remove("is-protected-blurred");
+                setPageBlurred(false);
             }
         }
     }, true);
 
     window.addEventListener("blur", () => {
-        document.body.classList.add("is-protected-blurred");
+        if (document.activeElement?.tagName === "IFRAME" && document.hasFocus()) return;
+        setPageBlurred(true);
     });
 
     window.addEventListener("focus", () => {
         if (!isShieldActive && !isMetaPreBlurred) {
-            document.body.classList.remove("is-protected-blurred");
+            setPageBlurred(false);
         }
     });
 
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
-            document.body.classList.add("is-protected-blurred");
+            setPageBlurred(true);
         } else if (!isShieldActive && !isMetaPreBlurred && document.hasFocus()) {
-            document.body.classList.remove("is-protected-blurred");
+            setPageBlurred(false);
         }
     });
+
+    if (!document.hasFocus() || document.hidden) {
+        setPageBlurred(true);
+    }
 }
 
 function initCvPreviewModal() {
