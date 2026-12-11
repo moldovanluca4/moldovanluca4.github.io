@@ -102,20 +102,67 @@
                     <h2>IBM Headquarters, Boeblingen</h2>
                 </div>
                 <div class="protected-photo-gallery">
-                    <!-- Replace each placeholder with an image inside the figure, preserving the figure class and descriptive alt text. -->
-                    <figure class="protected-trip-photo">
-                        <div class="trip-photo-placeholder"><i class="fas fa-building" aria-hidden="true"></i><span>IBM Headquarters</span></div>
+                    <figure class="protected-trip-photo photo-feature-card" data-full="../../res/b0/i09.jpg" data-caption="IBM Research &amp; Development Headquarters, Böblingen, Germany — evening view of the campus entrance.">
+                        <div class="photo-container">
+                            <img src="../../res/b0/i09.jpg" alt="Evening view of the IBM Headquarters campus buildings and entrance gate in Böblingen, Germany" draggable="false" loading="lazy">
+                            <span class="photo-zoom-hint"><i class="fas fa-expand" aria-hidden="true"></i> View Full</span>
+                        </div>
+                        <figcaption class="photo-info-box">
+                            <span class="photo-tag-pill"><i class="fas fa-building" aria-hidden="true"></i> IBM Campus</span>
+                            <h3>IBM Headquarters</h3>
+                            <p>IBM Research &amp; Development campus in Böblingen, Germany, visited during the three-day industry event and convention.</p>
+                        </figcaption>
                     </figure>
-                    <figure class="protected-trip-photo">
-                        <div class="trip-photo-placeholder"><i class="fas fa-microphone" aria-hidden="true"></i><span>Industry Presentation</span></div>
+
+                    <figure class="protected-trip-photo photo-feature-card" data-full="../../res/b0/i10.png" data-caption="Presenting on IBM Z Xplore Concepts &amp; Advanced badges at IBM Headquarters in Böblingen, Germany.">
+                        <div class="photo-container">
+                            <img src="../../res/b0/i10.png" alt="Luca Moldovan presenting IBM Z Xplore Concepts and Advanced digital badges in front of an audience at IBM Headquarters in Böblingen" draggable="false" loading="lazy">
+                            <span class="photo-zoom-hint"><i class="fas fa-expand" aria-hidden="true"></i> View Full</span>
+                        </div>
+                        <figcaption class="photo-info-box">
+                            <span class="photo-tag-pill"><i class="fas fa-microphone" aria-hidden="true"></i> Keynote Talk</span>
+                            <h3>Industry Presentation</h3>
+                            <p>Presenting on IBM Z Xplore digital badges and hands-on mainframe learning pathways in front of IBMers and industry professionals.</p>
+                        </figcaption>
                     </figure>
-                    <figure class="protected-trip-photo">
-                        <div class="trip-photo-placeholder"><i class="fas fa-landmark" aria-hidden="true"></i><span>IBM Museum Visit</span></div>
+
+                    <figure class="protected-trip-photo photo-feature-card" data-full="../../res/b0/i11.jpg" data-caption="IBM Museum in Böblingen — historic 1981 IBM PC 5150, IBM PC XT, IBM PCjr, and classic computing systems.">
+                        <div class="photo-container">
+                            <img src="../../res/b0/i11.jpg" alt="Historic 1981 IBM PC 5150, IBM PC XT, and vintage hardware exhibits inside the IBM Museum in Böblingen" draggable="false" loading="lazy">
+                            <span class="photo-zoom-hint"><i class="fas fa-expand" aria-hidden="true"></i> View Full</span>
+                        </div>
+                        <figcaption class="photo-info-box">
+                            <span class="photo-tag-pill"><i class="fas fa-landmark" aria-hidden="true"></i> Computing History</span>
+                            <h3>IBM Museum Visit</h3>
+                            <p>Touring the IBM Museum in Böblingen, from the 1981 IBM Personal Computer 5150 and early systems to modern enterprise computing.</p>
+                        </figcaption>
                     </figure>
                 </div>
                 <a href="../n2/e00.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Experience</a>
             </div>
         </section>
+
+        <!-- Image Lightbox Modal -->
+        <div class="photo-lightbox-modal" id="photoLightboxModal" role="dialog" aria-modal="true" aria-label="Photo full preview" hidden>
+            <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+            <div class="lightbox-dialog">
+                <div class="lightbox-titlebar">
+                    <div class="terminal-dots" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="lightbox-title" id="lightboxTitle">Photo Preview</span>
+                    <button type="button" class="structure-close-btn" id="closeLightboxBtn" aria-label="Close photo preview">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="lightbox-body">
+                    <div class="lightbox-img-wrapper">
+                        <img src="" alt="" id="lightboxImg" draggable="false">
+                    </div>
+                    <p class="lightbox-caption" id="lightboxCaption"></p>
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer class="footer">
